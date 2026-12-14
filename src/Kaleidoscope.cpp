@@ -144,7 +144,7 @@ void mode_kaleidoscope()
 #ifdef ENCODER
     // use the right knob to move triangle_offset
     static int lastRightKnob = 0;
-    int knob = knobRight.getCount();
+    int knob = knobClicks(knobRight);
     if (knob != lastRightKnob)
     {
         // reset the screensaver timeout
@@ -162,7 +162,7 @@ void mode_kaleidoscope()
 
     // use the left knob to move square_offset
     static int lastLeftKnob = 0;
-    knob = knobLeft.getCount();
+    knob = knobClicks(knobLeft);
     if (knob != lastLeftKnob)
     {
         // reset the screensaver timeout
@@ -275,7 +275,7 @@ void mode_kaleidoscope_select_reflection_style()
 #ifdef ENCODER
     // use the left knob to select kaleidoscope draw style
     static int lastLeftKnob = 0;
-    int knob = knobLeft.getCount();
+    int knob = knobClicks(knobLeft);
     if (knob != lastLeftKnob)
     {
         if (knob < lastLeftKnob)

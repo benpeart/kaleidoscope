@@ -16,7 +16,7 @@ public:
     // Define prefix increment operator.
     GlassDisk &operator++()
     {
-        ++offset = offset % columns;
+        offset = (offset + 1) % columns; // "++offset = offset % columns" never advances since C++17
         return *this;
     }
 

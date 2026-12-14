@@ -1,0 +1,4 @@
+* text=auto
+
+# EasyEDA project files must stay byte-for-byte as EasyEDA wrote them (no line-ending conversion)
+EasyEDA/** -text

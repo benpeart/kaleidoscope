@@ -82,16 +82,6 @@ int ConvertMilitaryTime(int hours)
     return hours;
 }
 
-CRGB SetColorToBlack(CRGB rgb)
-{
-    return CRGB::Black;
-}
-
-CRGB FadeColors(CRGB rgb)
-{
-    return rgb.fadeToBlackBy(222);
-}
-
 CRGB BlendColors(CRGB rgb)
 {
     return blend(rgb, settings.clockColor, 200);
@@ -335,7 +325,7 @@ void mode_select_clock_face()
     // use the left knob to select the clock face to draw
     static int lastLeftKnob = 0;
     int newFace = clockFace;
-    int knob = knobLeft.getCount();
+    int knob = knobClicks(knobLeft);
     if (knob != lastLeftKnob)
     {
         if (knob < lastLeftKnob)

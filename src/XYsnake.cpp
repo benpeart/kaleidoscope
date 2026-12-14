@@ -29,7 +29,7 @@ void inputEvent()
 #ifdef ENCODER
     // use the left knob to change directions left/right
     static int lastLeftKnob = 0;
-    int knob = knobLeft.getCount();
+    int knob = knobClicks(knobLeft);
 
     // do not allow multiple moves within 250ms as turning the knob is very sensitive
     static uint32_t lastMove = 0;

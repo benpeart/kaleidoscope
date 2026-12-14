@@ -25,6 +25,10 @@
 #endif
 extern ESP32Encoder knobRight;
 extern ESP32Encoder knobLeft;
+
+// Knob position in clicks. The encoders count in half-quadrature (two counts per click) so that
+// contact bounce adds and then subtracts. A shift, not a divide, so clicks stay even around zero.
+inline int knobClicks(ESP32Encoder &knob) { return static_cast<int>(knob.getCount() >> 1); }
 #endif
 
 // update the FastLED brightness based on our ambient and manual settings only if requested (using the right knob)

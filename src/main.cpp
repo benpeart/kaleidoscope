@@ -50,13 +50,12 @@
 #endif // BOUNCE
 
 // setup our LED strips for parallel output using FastLED
-#ifdef JTAG
-// JTAG uses GPIO12-GPIO15 so we can't use GPIO14 for an LED strip. Redefine it to use an unused GPIO
-// so that we can debug even though we can't see the output of LED_STRIP_PIN_1 when mounted on the PCB.
-// TODO: when we rev the PCB, use a different GPIO for LED_STRIP_PIN_1
+#if defined(BOARD_V3) || defined(JTAG)
+// The V3 PCB drives strip 1 from GPIO32: GPIO14 pulses at boot and is used by JTAG.
+// Build with -D BOARD_V3 for that board. With JTAG on an older board, strip 1 stays dark.
 #define LED_STRIP_PIN_1 32
 #else
-#define LED_STRIP_PIN_1 14
+#define LED_STRIP_PIN_1 14 // original PCB
 #endif
 #define LED_STRIP_PIN_2 27
 #define LED_STRIP_PIN_3 26
@@ -212,7 +211,7 @@ int manualBrightness(bool useKnob)
 #ifdef ENCODER
   // use the right knob as a brightness increment/decrement
   static int lastRightKnob = 0;
-  int knob = knobRight.getCount();
+  int knob = knobClicks(knobRight);
   if (knob != lastRightKnob)
   {
     if (knob > lastRightKnob)
@@ -228,7 +227,7 @@ int manualBrightness(bool useKnob)
 #ifdef DEBUG
   // test code for the left knob
   static int lastLeftKnob = 0;
-  knob = knobLeft.getCount();
+  knob = knobClicks(knobLeft);
   if (knob != lastLeftKnob)
   {
     lastLeftKnob = knob;
@@ -286,7 +285,7 @@ int adjustSpeed()
   static int lastLeftKnob = 0;
   int new_speed = settings.speed;
 
-  int knob = knobLeft.getCount();
+  int knob = knobClicks(knobLeft);
   if (knob != lastLeftKnob)
   {
     if (knob > lastLeftKnob)
@@ -532,12 +531,12 @@ void setup()
   randomSeed(esp_random()); // Get a random number from the hardware RNG
 
 #ifdef BOUNCE
-  // initialize the rotary encoder switches. The KY-040 rotary encoders already contain
-  // 10k-Ohm pull up resisters so we don't need to turn on the internal ones
-  leftButton.attach(ENCODER_SW_PIN_LEFT, INPUT);
+  // initialize the rotary encoder switches. Many KY-040 modules have no pull up resistor on
+  // the switch, so turn on the internal ones (harmless where the board or module has its own)
+  leftButton.attach(ENCODER_SW_PIN_LEFT, INPUT_PULLUP);
   leftButton.interval(DEBOUNCE_MS);
   leftButton.setPressedState(LOW);
-  rightButton.attach(ENCODER_SW_PIN_RIGHT, INPUT);
+  rightButton.attach(ENCODER_SW_PIN_RIGHT, INPUT_PULLUP);
   rightButton.interval(DEBOUNCE_MS);
   rightButton.setPressedState(LOW);
 #endif
@@ -546,9 +545,9 @@ void setup()
   // Initialize the rotary encoders. The KY-040 rotary encoders already contain
   // 10k-Ohm pull up resisters so we don't need to turn on the internal ones
   ESP32Encoder::useInternalWeakPullResistors = puType::none;
-  knobRight.attachSingleEdge(ENCODER_CLK_PIN_RIGHT, ENCODER_DT_PIN_RIGHT);
+  knobRight.attachHalfQuad(ENCODER_CLK_PIN_RIGHT, ENCODER_DT_PIN_RIGHT);
   knobRight.setFilter(1023);
-  knobLeft.attachSingleEdge(ENCODER_CLK_PIN_LEFT, ENCODER_DT_PIN_LEFT);
+  knobLeft.attachHalfQuad(ENCODER_CLK_PIN_LEFT, ENCODER_DT_PIN_LEFT);
   knobLeft.setFilter(1023);
 #endif
 
@@ -557,6 +556,9 @@ void setup()
   FastLED.addLeds<LED_TYPE, LED_STRIP_PIN_2, COLOR_ORDER>(leds + 1 * NUM_LEDS_PER_STRIP, NUM_LEDS_PER_STRIP).setCorrection(TypicalLEDStrip);
   FastLED.addLeds<LED_TYPE, LED_STRIP_PIN_3, COLOR_ORDER>(leds + 2 * NUM_LEDS_PER_STRIP, NUM_LEDS_PER_STRIP).setCorrection(TypicalLEDStrip);
   FastLED.addLeds<LED_TYPE, LED_STRIP_PIN_4, COLOR_ORDER>(leds + 3 * NUM_LEDS_PER_STRIP, NUM_LEDS_PER_STRIP).setCorrection(TypicalLEDStrip);
+  // All LED current comes through the V3 board's 5A jack (and 5A fuse), and at full white the
+  // strips could draw far more. FastLED.show() dims the frame as needed to stay under this.
+  FastLED.setMaxPowerInVoltsAndMilliamps(5, 5000);
   leds_dirty = true;
   DB_PRINTLN(KaleidoscopeModeLUT[settings.mode].modeName);
 }

@@ -1,0 +1,70 @@
+{
+  "name": "Kaleidoscope_V3",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-13 16:00:28",
+  "updated_at": "2026-12-13 16:00:28",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  },
+  "profile": {
+    "boards": {
+      "4838b6afa61233f8": {
+        "uuid": "4838b6afa61233f8",
+        "title": "ESP32 Kaleidoscope V3",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "b9b895114be34d308236bcee4703119d": {
+        "uuid": "b9b895114be34d308236bcee4703119d",
+        "name": "ESP32 Kaleidoscope V3",
+        "board": "4838b6afa61233f8",
+        "source": "",
+        "version": "1797274022556",
+        "updateTime": 1797274022556
+      }
+    },
+    "sheets": {
+      "d2ae9fd099304991904d310b0f572d21": {
+        "uuid": "d2ae9fd099304991904d310b0f572d21",
+        "title": "Schematic",
+        "schematic_uuid": "b9b895114be34d308236bcee4703119d",
+        "zIndex": 1,
+        "version": "1797274022556",
+        "updateTime": 1797274022556
+      }
+    },
+    "pcbs": {
+      "55907f513c944ff3bfb6569a7c83ee23": {
+        "uuid": "55907f513c944ff3bfb6569a7c83ee23",
+        "title": "1-PCB_PCB",
+        "board": "4838b6afa61233f8",
+        "parent_uuid": "",
+        "version": "1797274023231",
+        "updateTime": 1797274023231
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  }
+}
